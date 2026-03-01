@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Project Dashboard</h1>
+            <p class="subtitle">Monitor and manage all your construction projects</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-section">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search projects...">
+                    <button class="btn btn-primary" id="search-btn">Search</button>
+                </div>
+                <button class="btn btn-primary" id="add-project-btn">+ New Project</button>
+            </div>
+
+            <div class="dashboard-grid" id="project-grid">
+                <!-- Projects will be loaded here -->
+            </div>
+
+            <div id="no-projects" class="empty-state">
+                <p>No projects found. Create your first project!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Add New Project</h2>
+            
+            <form id="project-form">
+                <div class="form-group">
+                    <label for="proj-name">Project Name</label>
+                    <input type="text" id="proj-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="proj-location">Location</label>
+                    <input type="text" id="proj-location" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="proj-start-date">Start Date</label>
+                        <input type="date" id="proj-start-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="proj-end-date">End Date</label>
+                        <input type="date" id="proj-end-date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="proj-budget">Budget (₹)</label>
+                    <input type="number" id="proj-budget" min="0" step="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="proj-status">Status</label>
+                    <select id="proj-status">
+                        <option value="planning">Planning</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="on-hold">On Hold</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="proj-description">Description</label>
+                    <textarea id="proj-description" rows="4"></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Save Project</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content wide">
+            <span class="close">&times;</span>
+            
+            <div id="project-details-content">
+                <!-- Details will be loaded here -->
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="edit-project-btn">Edit Project</button>
+                <button class="btn btn-danger" id="delete-project-btn">Delete Project</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

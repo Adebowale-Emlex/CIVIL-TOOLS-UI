@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Estimator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Material Estimator</h1>
+            <p class="subtitle">Calculate materials needed for your construction project</p>
+        </header>
+
+        <main class="main-content">
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="project-name">Project Name</label>
+                    <input type="text" id="project-name" placeholder="Enter project name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="length">Length (m)</label>
+                        <input type="number" id="length" placeholder="0" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="width">Width (m)</label>
+                        <input type="number" id="width" placeholder="0" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (m)</label>
+                        <input type="number" id="height" placeholder="0" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="material-type">Material Type</label>
+                    <select id="material-type">
+                        <option value="">Select Material</option>
+                        <option value="concrete">Concrete</option>
+                        <option value="brick">Brick</option>
+                        <option value="steel">Steel</option>
+                        <option value="sand">Sand</option>
+                        <option value="cement">Cement</option>
+                        <option value="wood">Wood</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="waste-factor">Waste Factor (%)</label>
+                    <input type="number" id="waste-factor" value="10" min="0" max="100" step="0.1">
+                </div>
+
+                <button class="btn btn-primary" id="calculate-btn">Calculate Materials</button>
+                <button class="btn btn-secondary" id="reset-btn">Reset</button>
+            </div>
+
+            <div class="results-section" id="results" style="display: none;">
+                <h2>Estimation Results</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Total Area</h3>
+                        <p class="result-value" id="total-area">0</p>
+                        <p class="result-unit">m²</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Volume</h3>
+                        <p class="result-value" id="total-volume">0</p>
+                        <p class="result-unit">m³</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Material Required</h3>
+                        <p class="result-value" id="material-qty">0</p>
+                        <p class="result-unit" id="material-unit">units</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>With Waste</h3>
+                        <p class="result-value" id="total-with-waste">0</p>
+                        <p class="result-unit" id="waste-unit">units</p>
+                    </div>
+                </div>
+                
+                <div class="breakdown-section">
+                    <h3>Detailed Breakdown</h3>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Unit Cost</th>
+                                <th>Total Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody id="breakdown-tbody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="btn btn-success" id="export-btn">Export Report</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

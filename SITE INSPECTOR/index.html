@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Inspector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Site Inspector</h1>
+            <p class="subtitle">Document site conditions and manage inspection reports</p>
+        </header>
+
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="inspections">Inspections</button>
+                <button class="tab-btn" data-tab="reports">Reports</button>
+                <button class="tab-btn" data-tab="issues">Issues</button>
+            </div>
+
+            <!-- Inspections Tab -->
+            <div id="inspections" class="tab-content active">
+                <div class="section-header">
+                    <h2>Site Inspections</h2>
+                    <button class="btn btn-primary" id="new-inspection-btn">+ New Inspection</button>
+                </div>
+
+                <div class="inspections-grid" id="inspections-grid">
+                    <!-- Inspection cards will be loaded here -->
+                </div>
+
+                <div id="no-inspections" class="empty-state">
+                    <p>No inspections yet. Start a new inspection!</p>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content">
+                <div class="section-header">
+                    <h2>Inspection Reports</h2>
+                </div>
+
+                <div class="reports-list" id="reports-list">
+                    <!-- Reports will be loaded here -->
+                </div>
+
+                <div id="no-reports" class="empty-state">
+                    <p>No reports generated yet.</p>
+                </div>
+            </div>
+
+            <!-- Issues Tab -->
+            <div id="issues" class="tab-content">
+                <div class="section-header">
+                    <h2>Reported Issues</h2>
+                </div>
+
+                <div class="issues-grid" id="issues-grid">
+                    <!-- Issues will be loaded here -->
+                </div>
+
+                <div id="no-issues" class="empty-state">
+                    <p>No issues reported yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inspection Modal -->
+    <div id="inspection-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>New Site Inspection</h2>
+
+            <form id="inspection-form">
+                <div class="form-group">
+                    <label for="site-name">Site Name</label>
+                    <input type="text" id="site-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspector-name">Inspector Name</label>
+                    <input type="text" id="inspector-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspection-date">Date</label>
+                    <input type="date" id="inspection-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="weather">Weather Condition</label>
+                    <select id="weather">
+                        <option value="">Select Weather</option>
+                        <option value="clear">Clear</option>
+                        <option value="cloudy">Cloudy</option>
+                        <option value="rainy">Rainy</option>
+                        <option value="stormy">Stormy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="temperature">Temperature (°C)</label>
+                    <input type="number" id="temperature" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="site-status">Site Status</label>
+                    <select id="site-status">
+                        <option value="">Select Status</option>
+                        <option value="safe">Safe</option>
+                        <option value="hazardous">Hazardous</option>
+                        <option value="restricted">Restricted Access</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Inspection Notes</label>
+                    <textarea id="notes" rows="5" placeholder="Document your observations..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo-upload">Upload Photos</label>
+                    <input type="file" id="photo-upload" accept="image/*" multiple>
+                    <small>You can upload multiple photos</small>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="has-issues"> Found Issues/Defects
+                    </label>
+                </div>
+
+                <div id="issues-section" style="display: none;">
+                    <h3>Issue Details</h3>
+                    <div class="form-group">
+                        <label for="issue-type">Issue Type</label>
+                        <select id="issue-type">
+                            <option value="">Select Issue</option>
+                            <option value="structural">Structural Defect</option>
+                            <option value="safety">Safety Hazard</option>
+                            <option value="quality">Quality Issue</option>
+                            <option value="material">Material Defect</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issue-severity">Severity</label>
+                        <select id="issue-severity">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issue-description">Description</label>
+                        <textarea id="issue-description" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Save Inspection</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

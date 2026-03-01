@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structural Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Structural Calculator</h1>
+            <p class="subtitle">Calculate loads, stresses, and structural properties</p>
+        </header>
+
+        <div class="main-content">
+            <div class="calculator-tabs">
+                <button class="calc-tab active" data-calc="beam">Beam Design</button>
+                <button class="calc-tab" data-calc="column">Column Design</button>
+                <button class="calc-tab" data-calc="slab">Slab Design</button>
+                <button class="calc-tab" data-calc="footing">Footing Design</button>
+            </div>
+
+            <!-- Beam Calculator -->
+            <div id="beam" class="calculator active">
+                <h2>Beam Design Calculator</h2>
+                
+                <div class="calc-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="beam-length">Beam Length (m)</label>
+                            <input type="number" id="beam-length" placeholder="0" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="beam-type">Beam Type</label>
+                            <select id="beam-type">
+                                <option value="simply-supported">Simply Supported</option>
+                                <option value="cantilever">Cantilever</option>
+                                <option value="continuous">Continuous</option>
+                                <option value="fixed">Fixed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="beam-load">Load (kN/m)</label>
+                            <input type="number" id="beam-load" placeholder="0" min="0" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="beam-load-type">Load Type</label>
+                            <select id="beam-load-type">
+                                <option value="udl">Uniformly Distributed</option>
+                                <option value="concentrated">Concentrated</option>
+                                <option value="triangular">Triangular</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="beam-width">Width (mm)</label>
+                            <input type="number" id="beam-width" placeholder="0" min="0" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="beam-depth">Depth (mm)</label>
+                            <input type="number" id="beam-depth" placeholder="0" min="0" step="1">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="calculateBeam()">Calculate</button>
+                </div>
+
+                <div id="beam-results" class="results-section" style="display: none;">
+                    <h3>Results</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <p>Maximum Bending Moment</p>
+                            <p class="result-value" id="max-bm">0</p>
+                            <p class="result-unit">kN·m</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Shear Force</p>
+                            <p class="result-value" id="shear-force">0</p>
+                            <p class="result-unit">kN</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Bending Stress</p>
+                            <p class="result-value" id="bend-stress">0</p>
+                            <p class="result-unit">MPa</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Deflection</p>
+                            <p class="result-value" id="deflection">0</p>
+                            <p class="result-unit">mm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column Calculator -->
+            <div id="column" class="calculator">
+                <h2>Column Design Calculator</h2>
+                
+                <div class="calc-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="col-height">Height (m)</label>
+                            <input type="number" id="col-height" placeholder="0" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="col-type">Column Type</label>
+                            <select id="col-type">
+                                <option value="rc">Reinforced Concrete</option>
+                                <option value="steel">Steel</option>
+                                <option value="composite">Composite</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="col-axial">Axial Load (kN)</label>
+                            <input type="number" id="col-axial" placeholder="0" min="0" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="col-lateral">Lateral Load (kN)</label>
+                            <input type="number" id="col-lateral" placeholder="0" min="0" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="col-width">Width (mm)</label>
+                            <input type="number" id="col-width" placeholder="0" min="0" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="col-depth">Depth (mm)</label>
+                            <input type="number" id="col-depth" placeholder="0" min="0" step="1">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="calculateColumn()">Calculate</button>
+                </div>
+
+                <div id="column-results" class="results-section" style="display: none;">
+                    <h3>Results</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <p>Load Capacity</p>
+                            <p class="result-value" id="col-capacity">0</p>
+                            <p class="result-unit">kN</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Stress</p>
+                            <p class="result-value" id="col-stress">0</p>
+                            <p class="result-unit">MPa</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Buckling Load</p>
+                            <p class="result-value" id="buckling">0</p>
+                            <p class="result-unit">kN</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Safety Factor</p>
+                            <p class="result-value" id="sf-col">0</p>
+                            <p class="result-unit">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slab Calculator -->
+            <div id="slab" class="calculator">
+                <h2>Slab Design Calculator</h2>
+                
+                <div class="calc-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="slab-length">Length (m)</label>
+                            <input type="number" id="slab-length" placeholder="0" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="slab-width">Width (m)</label>
+                            <input type="number" id="slab-width" placeholder="0" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="slab-thickness">Thickness (mm)</label>
+                            <input type="number" id="slab-thickness" placeholder="0" min="0" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="slab-load">Live Load (kN/m²)</label>
+                            <input type="number" id="slab-load" placeholder="0" min="0" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="slab-support">Support Type</label>
+                            <select id="slab-support">
+                                <option value="two-way">Two-way</option>
+                                <option value="one-way">One-way</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="calculateSlab()">Calculate</button>
+                </div>
+
+                <div id="slab-results" class="results-section" style="display: none;">
+                    <h3>Results</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <p>Total Load</p>
+                            <p class="result-value" id="total-load">0</p>
+                            <p class="result-unit">kN</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Maximum Moment</p>
+                            <p class="result-value" id="max-moment">0</p>
+                            <p class="result-unit">kN·m</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Reinforcement</p>
+                            <p class="result-value" id="reinf">0</p>
+                            <p class="result-unit">mm²</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Deflection Limit</p>
+                            <p class="result-value" id="defl-limit">0</p>
+                            <p class="result-unit">mm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footing Calculator -->
+            <div id="footing" class="calculator">
+                <h2>Footing Design Calculator</h2>
+                
+                <div class="calc-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foot-axial">Axial Load (kN)</label>
+                            <input type="number" id="foot-axial" placeholder="0" min="0" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="foot-type">Footing Type</label>
+                            <select id="foot-type">
+                                <option value="isolated">Isolated</option>
+                                <option value="combined">Combined</option>
+                                <option value="raft">Raft</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foot-length">Length (m)</label>
+                            <input type="number" id="foot-length" placeholder="0" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="foot-width">Width (m)</label>
+                            <input type="number" id="foot-width" placeholder="0" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foot-depth">Depth (m)</label>
+                            <input type="number" id="foot-depth" placeholder="0" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="soil-capacity">Soil Bearing Capacity (kN/m²)</label>
+                            <input type="number" id="soil-capacity" placeholder="0" min="0" step="1">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="calculateFooting()">Calculate</button>
+                </div>
+
+                <div id="footing-results" class="results-section" style="display: none;">
+                    <h3>Results</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <p>Area Required</p>
+                            <p class="result-value" id="area-req">0</p>
+                            <p class="result-unit">m²</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Actual Area</p>
+                            <p class="result-value" id="area-actual">0</p>
+                            <p class="result-unit">m²</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Bearing Pressure</p>
+                            <p class="result-value" id="bearing-press">0</p>
+                            <p class="result-unit">kN/m²</p>
+                        </div>
+                        <div class="result-card">
+                            <p>Safe?</p>
+                            <p class="result-value" id="is-safe">✓</p>
+                            <p class="result-unit">Status</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
